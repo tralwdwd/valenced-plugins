@@ -63,18 +63,34 @@
       }
     },
     "dev.tralwdwdd.search-action-sheet": {
-      "name": "SearchActionSheet",
-      "description": "Makes search results open the action sheet on long press.",
+      "name": "SearchUtils",
+      "description": "Various improvements for searching in Discord.",
       "author": "tralwdwdd",
       "icon": "icon-search",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://valenced.tralwdwd.dev/pool/dev.tralwdwdd.search-action-sheet@1.0.0.zip",
           "sha256": "f8574df559b34cb25ef60291e3cd04387094a1e13d2fb83a487000fda282ef27",
           "size": 987,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "dev.tralwdwdd.tralwdwdd-lib": {
+              "version": ">=1.0.0"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://valenced.tralwdwd.dev/pool/dev.tralwdwdd.search-action-sheet@1.0.1.zip",
+          "sha256": "15205f23bb10283f85880a2a854a653691553fd0fe76784fecb0f88d144c7afd",
+          "size": 1546,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
