@@ -37,7 +37,10 @@
         "jsc-android": "npm:dry-uninstall",
         "recyclerlistview": "npm:dry-uninstall",
         "react-native-gesture-handler": "npm:dry-uninstall",
-        "react-native-screens": "npm:dry-uninstall"
+        "react-native-screens": "npm:dry-uninstall",
+        "@valenced/plugin-cli": {
+            "@swc/core": "1.16.2"
+        }
     },
     "trustedDependencies": [
         "@valenced/plugin-cli",
