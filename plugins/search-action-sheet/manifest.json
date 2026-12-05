@@ -1,10 +1,10 @@
 {
 	"format": 1,
 	"id": "dev.tralwdwdd.search-action-sheet",
-	"name": "SearchActionSheet",
-	"description": "Makes search results open the action sheet on long press.",
+	"name": "SearchUtils",
+	"description": "Various improvements for searching in Discord.",
 	"author": "tralwdwdd",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"icon": "icon-search",
 	"dependencies": {
 		"valenced.api": {

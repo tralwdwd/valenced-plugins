@@ -1,14 +1,14 @@
+import { MessageActionCreators } from "@shared/modules/actions";
+import { ChannelRouter } from "@shared/modules/misc";
 import { ActionSheetActionCreatorsModuleId } from "@valenced/discord/actions";
 import { ImportTrackerModuleId } from "@valenced/discord/common/import-tracker";
 import { getModules, lookupModule } from "@valenced/modules/finders";
-import {
-    withDependencies,
-    withProps,
-} from "@valenced/modules/finders/filters";
+import { withDependencies, withProps } from "@valenced/modules/finders/filters";
 import { instead } from "@valenced/patcher";
 import { proxify } from "@valenced/utils/proxy";
 import type { PluginApi } from "@valenced/plugins/types";
 import type { Channel, Message, User } from "@vencord/discord-types";
+import type { SearchUtilsStorage } from "../storage";
 
 type MessageActionSheetProps = {
 	actionSheetSource?: string;
@@ -37,7 +37,11 @@ let MessageActionSheetUtils: MessageActionSheetUtils = proxify(() => {
 	if (module) return (MessageActionSheetUtils = module);
 })!;
 
-export function patchSearchRowList({ cleanup, unscoped }: PluginApi) {
+export function patchSearchListRow({
+	cleanup,
+	jsonStorage,
+	unscoped,
+}: PluginApi<{ jsonStorage: SearchUtilsStorage }>) {
 	const { ActionSheetPatcher } = unscoped.tralwdwdd;
 
 	cleanup(
@@ -47,6 +51,7 @@ export function patchSearchRowList({ cleanup, unscoped }: PluginApi) {
 					SearchListRowModule?.SearchListRow,
 					"type",
 					([props], original) => {
+						const storage = jsonStorage.use();
 						const ret = original(props);
 
 						if (typeof props.label === "string") return ret;
@@ -66,6 +71,18 @@ export function patchSearchRowList({ cleanup, unscoped }: PluginApi) {
 							message,
 							user,
 						};
+
+						if (storage?.jumpToMessage)
+							ret.props.onPress = () => {
+								ChannelRouter.transitionToChannel(channel.id);
+
+								MessageActionCreators.jumpToMessage({
+									channelId: channel.id,
+									messageId: message.id,
+									flash: true,
+									jumpType: "ANIMATED",
+								});
+							};
 
 						ret.props.onLongPress = () => {
 							MessageActionSheetUtils.showLongPressMessageActionSheet(
