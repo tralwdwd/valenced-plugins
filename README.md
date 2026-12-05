@@ -3,7 +3,7 @@
 #### My Valenced plugins
 
 - JumpToTop
-- SearchActionSheet
+- SearchUtils
 - ValencedQuickActions
 
 ---
